@@ -47,13 +47,13 @@ export const DATA = {
     social: {
       GitHub: {
         name: "GitHub",
-        url: "https://github.com/yourgithub",
+        url: "https://github.com/saeedsaiyed01",
         icon: Icons.github,
         navbar: true,
       },
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://linkedin.com/in/yourlinkedin",
+        url: "https://www.linkedin.com/in/saeed-saiyed-62ba9a253/",
         icon: Icons.linkedin,
         navbar: true,
       },

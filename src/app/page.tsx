@@ -36,7 +36,7 @@ export default function Page() {
               </Avatar>
             </BlurFade>
           </div>
-        </div>
+        </div> 
       </section>
       {/* About */}
       <section id="about">

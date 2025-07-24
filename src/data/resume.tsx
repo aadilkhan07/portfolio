@@ -38,6 +38,7 @@ export const DATA = {
     "LangChain",
     "VectorDB",
     "TailwindCSS",
+    "Typescript",
     "Git"
   ],
   contact: {

@@ -4,6 +4,7 @@ import { ProjectCard } from "@/components/project-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { DATA } from "@/data/resume";
+import Image from 'next/image';
 import Link from "next/link";
 
 const BLUR_FADE_DELAY = 0.04;
@@ -58,7 +59,7 @@ export default function Page() {
                 <li key={edu.school} className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-4">
                     {edu.logoUrl && (
-                      <img src={edu.logoUrl} alt={edu.school} className="w-14 h-14 object-contain rounded bg-white p-1 border" />
+                      <Image src={edu.logoUrl} alt={edu.school} width={56} height={56} className="w-14 h-14 object-contain rounded bg-white p-1 border" />
                     )}
                     <div>
                       <div className="font-semibold text-lg">{edu.school}</div>
@@ -134,7 +135,7 @@ export default function Page() {
         <div className="flex flex-col items-center justify-center gap-2 px-4 text-center md:px-6 w-full py-8">
           <BlurFade delay={BLUR_FADE_DELAY * 8}>
             <Link href={DATA.contact.social.X.url} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline text-lg font-medium">
-              Let's connect on X
+              Let&apos;s connect on X
             </Link>
           </BlurFade>
         </div>

@@ -6,8 +6,19 @@ export const DATA = {
   url: "https://webmind.buzz",
   location: "Remote",
   description: "Learning and building. Always exploring new tech to create cool things.",
-  about:"I'm a full-stack web developer who loves building cool stuff with MERN, Next.js, and AI tools. Always learning, always shipping awesome projects.",
+  about:"I'm a full-stack developer who loves building cool stuff with MERN, Next.js, and AI tools. Always learning, always shipping awesome projects.",
   avatarUrl: "/pfp.jpg",
+  experience: [
+    {
+      title: "Freelance Full-Stack Developer",
+      company: "Antarnaa",
+      companyUrl: "https://antarnaa.com",
+      location: "Remote",
+      start: "Mar 2025",
+      end: "Sep 2025",
+      color: "bg-blue-500",
+    },
+  ],
   education: [
     {
       school: "Hemchandracharya North Gujarat University",
@@ -73,6 +84,33 @@ export const DATA = {
   },
   projects: [
     {
+      title: "Clipbox",
+      href: "https://tryclipbox.vercel.app/",
+      dates: "2026",
+      active: true,
+      description:
+        "A modern, full-stack video processing application built with React, Next.js, Node.js, and TypeScript. Transform your videos with custom backgrounds, aspect ratios, zoom levels, and border radius effects through an intuitive web interface.",
+      technologies: [
+        "MongoDB",
+        "Express.js",
+        "React.js",
+        "Node.js",
+        "Next.js",
+        "Multer",
+        "ffmpeg",
+        "Redis" ,
+      ],
+      links: [
+        {
+          type: "Clipbox",
+          href: "https://tryclipbox.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/clipbox.png",
+      video: "",
+    },
+    {
       title: "WebMind",
       href: "https://webmind.buzz",
       dates: "2025",
@@ -129,5 +167,7 @@ export const DATA = {
       image: "/payment.jpg",
       video: "",
     },
+   
+    
   ],
 } as const;

@@ -1,3 +1,6 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -66,14 +69,48 @@
     }
   }
 
-  @layer base {
-    * {
-      @apply border-border;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* View Transition API Support for Circular Reveal */
+@supports (view-transition-name: none) {
+  /* Old view: disable default animation and blend mode */
+  ::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+    z-index: 1;
+  }
+
+  /* New view: starts as a tiny circle at click point, grows to reveal the new theme */
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+    z-index: 2;
+    clip-path: circle(0px at var(--reveal-x, 50%) var(--reveal-y, 50%));
+    animation-name: clip-reveal;
+    animation-duration: 0.9s;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes clip-reveal {
+    from {
+      clip-path: circle(0px at var(--reveal-x, 50%) var(--reveal-y, 50%));
     }
-    body {
-      @apply bg-background text-foreground;
+    to {
+      clip-path: circle(var(--reveal-radius, 2000px) at var(--reveal-x, 50%) var(--reveal-y, 50%));
     }
   }
+}
 
   h3 code {
     @apply !text-lg md:!text-xl;

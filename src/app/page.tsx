@@ -1,103 +1,233 @@
+"use client";
+
+import { GitHubActivity } from "@/components/github-activity";
+import Expressicon from "@/components/icons/Expressicon";
+import GithubIcon from "@/components/icons/GithubIcon";
+import LangchainIcon from "@/components/icons/LangchainIcon";
+import Mongoicon from "@/components/icons/Mongo-icon";
+import Nexticon from "@/components/icons/Nexticon";
+import NodeIcon from "@/components/icons/node-icon";
+import ReactIcon from "@/components/icons/ReactIcon";
+import TailwindIcon from "@/components/icons/TailwindIcon";
+import TsIcon from "@/components/icons/TsIcon";
+import VectorIcon from "@/components/icons/VectorIcon";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { ProjectCard } from "@/components/project-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import CodeXmlIcon from "@/components/ui/code-xml-icon";
+import GithubIconUI from "@/components/ui/github-icon";
+import GmailIcon from "@/components/ui/gmail-icon";
+import LinkedinIcon from "@/components/ui/linkedin-icon";
+import TwitterXIcon from "@/components/ui/twitter-x-icon";
 import { DATA } from "@/data/resume";
-import Image from 'next/image';
 import Link from "next/link";
 
 const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
   return (
-    <main className="flex flex-col min-h-[100dvh] space-y-10">
+    <main className="flex flex-col min-h-[100dvh] space-y-8 sm:space-y-10 pt-10 sm:pt-5">
       {/* Hero */}
       <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 flex justify-between">
-            <div className="flex-col flex flex-1 space-y-1.5">
-              <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-                yOffset={8}
-                text={`Hi, ${DATA.name.split(" ")[0]} here`}
-              />
-              <BlurFadeText
-                className="max-w-[600px] md:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
-            </div>
+        <div className="mx-auto w-full max-w-2xl">
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-start">
             <BlurFade delay={BLUR_FADE_DELAY}>
-              <Avatar className="size-28 border">
+              <Avatar className="size-20 sm:size-28 md:size-32 border flex-shrink-0">
                 <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
                 <AvatarFallback>{DATA.initials}</AvatarFallback>
               </Avatar>
             </BlurFade>
+            <div className="flex-col flex flex-1 space-y-2 sm:space-y-2.5">
+              <BlurFadeText
+                delay={BLUR_FADE_DELAY}
+                className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight font-instrument"
+                yOffset={8}
+                text={DATA.name}
+              />
+              <BlurFade delay={BLUR_FADE_DELAY * 1.5}>
+                <div className="flex items-center gap-1.5 -mt-2">
+                  <Link 
+                    href={DATA.contact.social.X.url} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground text-sm hover:underline font-satoshi font-medium "
+                  >
+                    @{DATA.contact.social.X.url.replace('https://x.com/', '').replace('https://twitter.com/', '')}
+                  </Link>
+                  <svg className="w-3.5 h-3.5 text-blue-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                </div>
+              </BlurFade>
+              <BlurFade delay={BLUR_FADE_DELAY * 2}>
+                <p className="max-w-[600px] text-sm sm:text-base md:text-lg leading-relaxed font-satoshi font-medium text-muted-foreground">
+                  {DATA.about.split(/(full-stack|MERN|Next\.js|AI tools)/i).map((part, index) => {
+                    const isKeyword = /^(full-stack|MERN|Next\.js|AI tools)$/i.test(part);
+                    return isKeyword ? (
+                      <span key={index} className="font-satoshi font-medium text-foreground">
+                        {part}
+                      </span>
+                    ) : (
+                      <span key={index}>{part}</span>
+                    );
+                  })}
+                </p>
+              </BlurFade>
+            </div>
           </div>
         </div> 
       </section>
-      {/* About */}
-      <section id="about">
+      {/* Social Links */}
+      <section id="social-links">
         <div className="mx-auto w-full max-w-2xl">
-          <BlurFade delay={BLUR_FADE_DELAY * 2}>
-            <h2 className="text-xl font-bold mb-2">About</h2>
-            <p className="text-muted-foreground md:text-lg/relaxed">
-              {DATA.about}
-            </p>
+          <BlurFade delay={BLUR_FADE_DELAY * 3}>
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+              {(['GitHub', 'LinkedIn', 'X', 'Email'] as const)
+                .filter((name) => DATA.contact.social[name])
+                .map((name) => {
+                  const social = DATA.contact.social[name];
+                  const IconComponent = 
+                    name === 'GitHub' ? GithubIconUI :
+                    name === 'LinkedIn' ? LinkedinIcon :
+                    name === 'X' ? TwitterXIcon :
+                    name === 'Email' ? GmailIcon :
+                    null;
+                  
+                  const iconColor = 
+                    name === 'LinkedIn' ? '#0077B5' :
+                    name === 'Email' ? '#EA4335' :
+                    'currentColor';
+                  
+                  const displayName = name === 'X' ? 'Twitter' : name === 'Email' ? 'Gmail' : name;
+                  
+                  return (
+                    <Link
+                      key={name}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+                    >
+                      {IconComponent && (
+                        <IconComponent 
+                          size={26} 
+                          color={iconColor}
+                          className={name === 'LinkedIn' || name === 'Email' ? '' : 'text-foreground'} 
+                        />
+                      )}
+                      <span className="font-satoshi font-medium text-muted-foreground text-base">{displayName}</span>
+                    </Link>
+                  );
+                })}
+            </div>
           </BlurFade>
         </div>
       </section>
-      {/* Education */}
-      <section id="education">
+      {/* Experience */}
+      <section id="experience">
         <div className="mx-auto w-full max-w-2xl">
-          <BlurFade delay={BLUR_FADE_DELAY * 3}>
-            <h2 className="text-xl font-bold mb-4">Education</h2>
-            <ul>
-              {DATA.education.map((edu, idx) => (
-                <li key={edu.school} className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-4">
-                    {edu.logoUrl && (
-                      <Image src={edu.logoUrl} alt={edu.school} width={56} height={56} className="w-14 h-14 object-contain rounded bg-white p-1 border" />
-                    )}
-                    <div>
-                      <div className="font-semibold text-lg">{edu.school}</div>
-                      <div className="text-muted-foreground text-sm">{edu.degree}{edu.subtitle ? `, ${edu.subtitle}` : ""}</div>
+          <BlurFade delay={BLUR_FADE_DELAY * 3.5}>
+            <h2 className="text-xl sm:text-2xl font-normal mb-6 sm:mb-8 font-instrument">Work Experience</h2>
+            <div className="space-y-6">
+              {DATA.experience.map((exp, idx) => (
+                <div key={idx} className="relative flex gap-4 items-start">
+                  {/* Timeline marker */}
+                  <div className="relative z-10 flex-shrink-0 mt-0.5">
+                    <CodeXmlIcon size={20} color="currentColor" strokeWidth={2} className="text-muted-foreground" />
+                  </div>
+                  {/* Content */}
+                  <div className="flex-1 flex flex-col sm:flex-row items-start sm:items-start justify-between gap-2 sm:gap-4">
+                    <div className="flex-1">
+                      <div className="font-semibold text-sm sm:text-base mb-1 font-satoshi">
+                        {exp.companyUrl ? (
+                          <Link href={exp.companyUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                            {exp.company}
+                          </Link>
+                        ) : (
+                          exp.company
+                        )}
+                      </div>
+                      <div className="text-muted-foreground text-xs sm:text-sm font-satoshi font-medium">
+                        {exp.title}
+                      </div>
+                    </div>
+                    <div className="text-left sm:text-right flex-shrink-0">
+                      <div className="text-muted-foreground text-xs sm:text-sm font-satoshi font-medium">
+                        {exp.start} – {exp.end}
+                      </div>
+                      {exp.location && (
+                        <div className="text-muted-foreground text-xs sm:text-sm font-satoshi font-medium mt-1">
+                          {exp.location}
+                        </div>
+                      )}
                     </div>
                   </div>
-                  <div className="text-muted-foreground text-base text-right min-w-[160px]">
-                    {edu.start} - {edu.end} {edu.note && <span>{edu.note}</span>}
-                  </div>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
+          </BlurFade>
+        </div>
+      </section>
+      {/* GitHub Activity */}
+      <section id="github-activity">
+        <div className="mx-auto w-full max-w-2xl">
+          <BlurFade delay={BLUR_FADE_DELAY * 4.5}>
+            <GitHubActivity />
+          </BlurFade>
+        </div>
+      </section>
+
+      {/* Skills */}
+      <section id="skills">
+        <div className="mx-auto w-full max-w-2xl">
+          <BlurFade delay={BLUR_FADE_DELAY * 6}>
+            <h2 className="text-xl sm:text-2xl font-normal mb-6 sm:mb-8 font-instrument">Skills</h2>
+            <div className="flex flex-wrap gap-2.5">
+              {DATA.skills.map((skill, id) => {
+                const skillIcons: Record<string, React.ReactNode> = {
+                  'MongoDB': <Mongoicon />,
+                  'Express.js': <Expressicon />,
+                  'React.js': <ReactIcon />,
+                  'Node.js': <NodeIcon />,
+                  'Next.js': <Nexticon />,
+                  'LangChain': <LangchainIcon />,
+                  'VectorDB': <VectorIcon />,
+                  'TailwindCSS': <TailwindIcon />,
+                  'Typescript': <TsIcon />,
+                  'Git': <GithubIcon />,
+                };
+                const IconComponent = skillIcons[skill];
+                return (
+                  <BlurFade key={skill} delay={BLUR_FADE_DELAY * 6.5 + id * 0.05}>
+                    <Badge variant="outline" className="text-xs sm:text-sm font-satoshi font-medium py-1.5 sm:py-2 px-3 sm:px-4 border-border/20 hover:border-border/40 transition-colors flex items-center gap-1.5 sm:gap-2">
+                      {IconComponent && (
+                        <span className="w-4 h-4 flex-shrink-0 [&>div]:w-full [&>div]:h-full [&>div>svg]:w-full [&>div>svg]:h-full [&>div>svg]:dark:brightness-0 [&>div>svg]:dark:invert">
+                          {IconComponent}
+                        </span>
+                      )}
+                      {!IconComponent && <span className="mr-2 text-base">💻</span>}
+                      {skill}
+                    </Badge>
+                  </BlurFade>
+                );
+              })}
+            </div>
           </BlurFade>
         </div>
       </section>
       {/* Projects */}
       <section id="projects">
-        <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                  My Projects
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                  Check out my latest work
-                </h2>
-                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  Here is what I have been building recently. Project previews can include a video if provided.
-                </p>
-              </div>
-            </div>
+        <div className="mx-auto w-full max-w-2xl">
+          <BlurFade delay={BLUR_FADE_DELAY * 7}>
+            <h2 className="text-xl sm:text-2xl font-normal mb-6 sm:mb-8 font-instrument">Projects</h2>
           </BlurFade>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {DATA.projects.map((project, id) => (
               <BlurFade
                 key={project.title}
-                delay={BLUR_FADE_DELAY * 5 + id * 0.05}
+                delay={BLUR_FADE_DELAY * 8 + id * 0.05}
               >
                 <ProjectCard
                   href={project.href}
@@ -115,29 +245,10 @@ export default function Page() {
           </div>
         </div>
       </section>
-      {/* Skills */}
-      <section id="skills">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 6}>
-            <h2 className="text-xl font-bold">Skills</h2>
-          </BlurFade>
-          <div className="flex flex-wrap gap-1">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill} delay={BLUR_FADE_DELAY * 7 + id * 0.05}>
-                <Badge key={skill}>{skill}</Badge>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      {/* Connect on X */}
-      <section id="connect-x">
-        <div className="flex flex-col items-center justify-center gap-2 px-4 text-center md:px-6 w-full py-8">
-          <BlurFade delay={BLUR_FADE_DELAY * 8}>
-            <Link href={DATA.contact.social.X.url} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline text-lg font-medium">
-              Let&apos;s connect on X
-            </Link>
-          </BlurFade>
+      {/* Divider */}
+      <section>
+        <div className="mx-auto w-full max-w-2xl">
+          <div className="h-px bg-muted-foreground/20"></div>
         </div>
       </section>
     </main>

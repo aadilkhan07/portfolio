@@ -43,74 +43,80 @@ export function ProjectCard({
   return (
     <Card
       className={
-        "flex flex-col overflow-hidden border hover:shadow-lg transition-all duration-300 ease-out h-full"
+        "flex flex-col overflow-hidden border hover:shadow-lg transition-all duration-300 ease-out w-full group"
       }
     >
-      <Link
-        href={href || "#"}
-        className={cn("block cursor-pointer", className)}
-      >
-        {video && (
-          <video
-            src={video}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="pointer-events-none mx-auto h-40 w-full object-cover object-top" // needed because random black line at bottom of video
-          />
-        )}
-        {image && (
-          <Image
-            src={image}
-            alt={title}
-            width={500}
-            height={300}
-            className="h-40 w-full overflow-hidden object-cover object-top"
-          />
-        )}
-      </Link>
-      <CardHeader className="px-2">
-        <div className="space-y-1">
-          <CardTitle className="mt-1 text-base">{title}</CardTitle>
-          <time className="font-sans text-xs">{dates}</time>
-          <div className="hidden font-sans text-xs underline print:visible">
-            {link?.replace("https://", "").replace("www.", "").replace("/", "")}
+      {(video || image) && (
+        <Link
+          href={href || "#"}
+          className={cn("block cursor-pointer w-full overflow-hidden", className)}
+        >
+          {video && (
+            <video
+              src={video}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="pointer-events-none w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          )}
+          {image && (
+            <Image
+              src={image}
+              alt={title}
+              width={600}
+              height={240}
+              className="w-full h-40 overflow-hidden object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          )}
+        </Link>
+      )}
+      <div className="flex flex-col flex-1">
+        <CardHeader className="px-4 py-3">
+          <div className="space-y-1.5">
+            <div className="flex items-start justify-between gap-3">
+              <CardTitle className="text-lg font-semibold font-satoshi group-hover:text-foreground transition-colors leading-tight">{title}</CardTitle>
+              <time className="font-satoshi font-medium text-xs text-muted-foreground whitespace-nowrap flex-shrink-0">{dates}</time>
+            </div>
+            <div className="hidden font-sans text-xs underline print:visible">
+              {link?.replace("https://", "").replace("www.", "").replace("/", "")}
+            </div>
+            <Markdown className="prose max-w-full text-pretty font-satoshi font-medium text-xs text-muted-foreground leading-relaxed dark:prose-invert">
+              {description}
+            </Markdown>
           </div>
-          <Markdown className="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
-            {description}
-          </Markdown>
-        </div>
-      </CardHeader>
-      <CardContent className="mt-auto flex flex-col px-2">
-        {tags && tags.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1">
-            {tags?.map((tag) => (
-              <Badge
-                className="px-1 py-0 text-[10px]"
-                variant="secondary"
-                key={tag}
-              >
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        )}
-      </CardContent>
-      <CardFooter className="px-2 pb-2">
-        {links && links.length > 0 && (
-          <div className="flex flex-row flex-wrap items-start gap-1">
-            {links?.map((link, idx) => (
-              <Link href={link?.href} key={idx} target="_blank">
-                <Badge key={idx} className="flex gap-2 px-2 py-1 text-[10px]">
-                  {link.icon}
-                  {link.type}
+        </CardHeader>
+        <CardContent className="px-4 py-2 flex flex-col flex-1">
+          {tags && tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {tags?.map((tag) => (
+                <Badge
+                  className="px-2 py-0.5 text-[10px] font-satoshi font-medium"
+                  variant="secondary"
+                  key={tag}
+                >
+                  {tag}
                 </Badge>
-              </Link>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+        {links && links.length > 0 && (
+          <CardFooter className="px-4 pb-3 pt-2">
+            <div className="flex flex-row flex-wrap items-center gap-1.5">
+              {links?.map((link, idx) => (
+                <Link href={link?.href} key={idx} target="_blank" rel="noopener noreferrer">
+                  <Badge key={idx} className="flex gap-1 px-2 py-1 text-[10px] font-satoshi font-medium hover:opacity-80 transition-opacity">
+                    {link.icon}
+                    {link.type}
+                  </Badge>
+                </Link>
+              ))}
+            </div>
+          </CardFooter>
         )}
-      </CardFooter>
+      </div>
     </Card>
   );
 }

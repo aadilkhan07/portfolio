@@ -21,6 +21,8 @@ const config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", ...fontFamily.sans],
+        satoshi: ["Satoshi", "var(--font-sans)", ...fontFamily.sans],
+        instrument: ["Instrument Serif", "serif", ...fontFamily.serif],
       },
       colors: {
         border: "hsl(var(--border))",

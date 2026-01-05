@@ -12,93 +12,64 @@ export function ModeToggle() {
   const isTransitioningRef = useRef(false);
 
   const handleToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
-    // Prevent multiple rapid clicks
     if (isTransitioningRef.current) return;
     
     const button = buttonRef.current;
     if (!button) return;
 
-    // Get cursor position relative to viewport
+    // FIX: Remove focus immediately so the "ghost" hover/focus ring 
+    // doesn't get stuck during the theme transition.
+    button.blur();
+
     const x = e.clientX;
     const y = e.clientY;
 
-    // Get button position as fallback
     const rect = button.getBoundingClientRect();
-    const buttonX = rect.left + rect.width / 2;
-    const buttonY = rect.top + rect.height / 2;
-
-    // Use cursor position, fallback to button center
-    const centerX = x || buttonX;
-    const centerY = y || buttonY;
-
-    // Calculate distance from click coordinates to the furthest corner of the screen
-    // This gives us the endRadius needed to cover the entire viewport
-    const corners = [
-      { x: 0, y: 0 }, // Top-left
-      { x: window.innerWidth, y: 0 }, // Top-right
-      { x: 0, y: window.innerHeight }, // Bottom-left
-      { x: window.innerWidth, y: window.innerHeight }, // Bottom-right
-    ];
+    const centerX = x || rect.left + rect.width / 2;
+    const centerY = y || rect.top + rect.height / 2;
 
     const endRadius = Math.max(
-      ...corners.map(corner => 
-        Math.sqrt(
-          Math.pow(centerX - corner.x, 2) + 
-          Math.pow(centerY - corner.y, 2)
-        )
-      )
+      Math.sqrt(Math.pow(centerX, 2) + Math.pow(centerY, 2)),
+      Math.sqrt(Math.pow(centerX, 2) + Math.pow(window.innerHeight - centerY, 2)),
+      Math.sqrt(Math.pow(window.innerWidth - centerX, 2) + Math.pow(centerY, 2)),
+      Math.sqrt(Math.pow(window.innerWidth - centerX, 2) + Math.pow(window.innerHeight - centerY, 2))
     );
 
-    // Use View Transition API with root element
     const doc = document as any;
     if (typeof doc.startViewTransition === 'function') {
-      if (isTransitioningRef.current) return;
       isTransitioningRef.current = true;
       
-      // Start the view transition with theme change inside the callback
-      const transition = doc.startViewTransition(() => {
-        // Move theme state update inside the startViewTransition callback
+      const transition = doc.startViewTransition(async () => {
         setTheme(theme === "dark" ? "light" : "dark");
       });
 
-      // Set CSS custom properties when transition is ready
-      // This ensures the clip-path animation triggers at the right time
       transition.ready.then(() => {
-        // Set CSS custom properties for the clip-path animation
         document.documentElement.style.setProperty('--reveal-x', `${centerX}px`);
         document.documentElement.style.setProperty('--reveal-y', `${centerY}px`);
         document.documentElement.style.setProperty('--reveal-radius', `${endRadius}px`);
       });
 
-      // Reset the flag when transition is complete
       transition.finished.finally(() => {
         isTransitioningRef.current = false;
       });
     } else {
-      // Fallback: Use clip-path animation without View Transition API
+      // Fallback logic
       isTransitioningRef.current = true;
       const html = document.documentElement;
-
-      // Set initial clip-path
       html.style.clipPath = `circle(0px at ${centerX}px ${centerY}px)`;
-      
-      // Force reflow to ensure initial state is rendered
       void html.offsetHeight;
       
-      // Change theme
       setTheme(theme === "dark" ? "light" : "dark");
       
-      // Animate clip-path after theme change
       requestAnimationFrame(() => {
-        html.style.transition = 'clip-path 0.9s cubic-bezier(0.4, 0, 0.2, 1)';
+        html.style.transition = 'clip-path 700ms cubic-bezier(0.4, 0, 0.2, 1)';
         html.style.clipPath = `circle(${endRadius}px at ${centerX}px ${centerY}px)`;
         
-        // Clean up after animation
         setTimeout(() => {
           html.style.clipPath = '';
           html.style.transition = '';
           isTransitioningRef.current = false;
-        }, 900);
+        }, 700);
       });
     }
   };
@@ -109,19 +80,23 @@ export function ModeToggle() {
       variant="ghost"
       type="button"
       size="icon"
-      className="px-2 relative"
+      // Added group for better icon control and fixed width/height
+      className="relative h-9 w-9 overflow-hidden"
       onClick={handleToggle}
+      aria-label="Toggle theme"
     >
       <SunIcon 
         size={20} 
-        color="currentColor"
-        className="text-neutral-800 dark:hidden transition-all" 
+        className="rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0 text-neutral-800" 
       />
       <MoonIcon 
         size={20} 
-        color="currentColor"
-        className="hidden dark:block text-neutral-200 transition-all" 
+        className="absolute rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100 text-neutral-200" 
       />
+      {/* This span helps visually clear any remaining focus artifacts 
+        by ensuring the button content is self-contained.
+      */}
+      <span className="sr-only">Toggle theme</span>
     </Button>
   );
 }

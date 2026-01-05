@@ -57,13 +57,13 @@ export default function TopNavbar() {
                 onClick={() => smoothScrollTo("skills")}
                 className="text-muted-foreground hover:text-foreground transition-colors font-satoshi font-medium text-sm"
               >
-                skills
+                Skills
               </button>
               <button
                 onClick={() => smoothScrollTo("projects")}
                 className="text-muted-foreground hover:text-foreground transition-colors font-satoshi font-medium text-sm"
               >
-                projects
+                Projects
               </button>
               <div className="flex items-left justify-center mt-[2px] mr-68 lg:mr-10">
   <ModeToggle />

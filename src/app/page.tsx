@@ -11,6 +11,17 @@ import ReactIcon from "@/components/icons/ReactIcon";
 import TailwindIcon from "@/components/icons/TailwindIcon";
 import TsIcon from "@/components/icons/TsIcon";
 import VectorIcon from "@/components/icons/VectorIcon";
+import KotlinIcon from "@/components/icons/KotlinIcon";
+import JavaIcon from "@/components/icons/JavaIcon";
+import AndroidStudioIcon from "@/components/icons/AndroidStudioIcon";
+import GradleIcon from "@/components/icons/GradleIcon";
+import GrafanaIcon from "@/components/icons/GrafanaIcon";
+import FirebaseIcon from "@/components/icons/FirebaseIcon";
+import AndroidSDKIcon from "@/components/icons/AndroidSDKIcon";
+import PythonIcon from "@/components/icons/PythonIcon";
+import JavaScriptIcon from "@/components/icons/JavaScriptIcon";
+import DockerIcon from "@/components/icons/DockerIcon";
+import SQLIcon from "@/components/icons/SQLIcon";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { ProjectCard } from "@/components/project-card";
@@ -22,6 +33,7 @@ import GmailIcon from "@/components/ui/gmail-icon";
 import LinkedinIcon from "@/components/ui/linkedin-icon";
 import TwitterXIcon from "@/components/ui/twitter-x-icon";
 import { DATA } from "@/data/resume";
+import Image from "next/image";
 import Link from "next/link";
 
 const BLUR_FADE_DELAY = 0.04;
@@ -63,8 +75,8 @@ export default function Page() {
               </BlurFade>
               <BlurFade delay={BLUR_FADE_DELAY * 2}>
                 <p className="max-w-[600px] text-sm sm:text-base md:text-lg leading-relaxed font-satoshi font-medium text-muted-foreground">
-                  {DATA.about.split(/(full-stack|MERN|Next\.js|AI tools)/i).map((part, index) => {
-                    const isKeyword = /^(full-stack|MERN|Next\.js|AI tools)$/i.test(part);
+                  {DATA.about.split(/(Android Engineer|Kotlin|Java|AI)/i).map((part, index) => {
+                    const isKeyword = /^(Android Engineer|Kotlin|Java|AI)$/i.test(part);
                     return isKeyword ? (
                       <span key={index} className="font-satoshi font-medium text-foreground">
                         {part}
@@ -135,7 +147,11 @@ export default function Page() {
                 <div key={idx} className="relative flex gap-4 items-start">
                   {/* Timeline marker */}
                   <div className="relative z-10 flex-shrink-0 mt-0.5">
-                    <CodeXmlIcon size={20} color="currentColor" strokeWidth={2} className="text-muted-foreground" />
+                    {exp.logoUrl ? (
+                      <Image src={exp.logoUrl} alt={exp.company} width={50} height={50} className="object-contain" />
+                    ) : (
+                      <CodeXmlIcon size={20} color="currentColor" strokeWidth={2} className="text-muted-foreground" />
+                    )}
                   </div>
                   {/* Content */}
                   <div className="flex-1 flex flex-col sm:flex-row items-start sm:items-start justify-between gap-2 sm:gap-4">
@@ -170,14 +186,6 @@ export default function Page() {
           </BlurFade>
         </div>
       </section>
-      {/* GitHub Activity */}
-      <section id="github-activity">
-        <div className="mx-auto w-full max-w-2xl">
-          <BlurFade delay={BLUR_FADE_DELAY * 4.5}>
-            <GitHubActivity />
-          </BlurFade>
-        </div>
-      </section>
 
       {/* Skills */}
       <section id="skills">
@@ -197,6 +205,17 @@ export default function Page() {
                   'TailwindCSS': <TailwindIcon />,
                   'Typescript': <TsIcon />,
                   'Git': <GithubIcon />,
+                  'Kotlin': <KotlinIcon />,
+                  'Java': <JavaIcon />,
+                  'Android Studio': <AndroidStudioIcon />,
+                  'Gradle': <GradleIcon />,
+                  'Grafana': <GrafanaIcon />,
+                  'Firebase': <FirebaseIcon />,
+                  'Android SDK': <AndroidSDKIcon />,
+                  'Python': <PythonIcon />,
+                  'JavaScript': <JavaScriptIcon />,
+                  'Docker': <DockerIcon />,
+                  'SQL': <SQLIcon />,
                 };
                 const IconComponent = skillIcons[skill];
                 return (

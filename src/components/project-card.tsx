@@ -46,32 +46,36 @@ export function ProjectCard({
         "flex flex-col overflow-hidden border hover:shadow-lg transition-all duration-300 ease-out w-full group"
       }
     >
-      {(video || image) && (
-        <Link
-          href={href || "#"}
-          className={cn("block cursor-pointer w-full overflow-hidden", className)}
-        >
-          {video && (
-            <video
-              src={video}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="pointer-events-none w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300"
-            />
-          )}
-          {image && (
+      <Link
+        href={href || "#"}
+        className={cn("block cursor-pointer w-full overflow-hidden", className)}
+      >
+        {video && (
+          <video
+            src={video}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="pointer-events-none w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        )}
+        {image && (
+          <div className="relative w-full h-48 overflow-hidden">
             <Image
               src={image}
               alt={title}
-              width={600}
-              height={240}
-              className="w-full h-40 overflow-hidden object-cover group-hover:scale-105 transition-transform duration-300"
+              fill
+              className="object-cover group-hover:scale-105 transition-transform duration-300"
             />
-          )}
-        </Link>
-      )}
+          </div>
+        )}
+        {!video && !image && (
+          <div className="w-full h-48 bg-muted flex items-center justify-center">
+            <span className="text-muted-foreground text-sm">No media available</span>
+          </div>
+        )}
+      </Link>
       <div className="flex flex-col flex-1">
         <CardHeader className="px-4 py-3">
           <div className="space-y-1.5">

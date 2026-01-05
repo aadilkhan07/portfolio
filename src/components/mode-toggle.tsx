@@ -81,7 +81,7 @@ export function ModeToggle() {
       type="button"
       size="icon"
       // Added group for better icon control and fixed width/height
-      className="relative h-9 w-9 overflow-hidden"
+      className="relative h-7 w-7 overflow-hidden"
       onClick={handleToggle}
       aria-label="Toggle theme"
     >

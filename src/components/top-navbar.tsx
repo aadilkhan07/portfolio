@@ -65,11 +65,9 @@ export default function TopNavbar() {
               >
                 projects
               </button>
-              <div className="h-4 w-px bg-border/20 mx-1"></div>
-              <div className="-ml-10 mr-10">
-                <ModeToggle />
-              </div>
-            </div>
+              <div className="flex items-left justify-center mt-[2px] mr-68 lg:mr-10">
+  <ModeToggle />
+</div>    </div>
           </div>
         </BlurFade>
       </div>
